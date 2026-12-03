@@ -72,6 +72,8 @@ const Linkedin = ({ className = 'w-5 h-5' }) => (
 // DATA & PORTFOLIO CONFIGURATION
 // ============================================================================
 
+const CONTACT_EMAIL = 'pawan.tiwari9411@gmail.com';
+
 const PROJECTS = [
   {
     id: 'enterprise-saas-analytics',
@@ -925,15 +927,19 @@ export default function App() {
       return;
     }
 
+    const emailBody = [
+      `Name: ${formState.name}`,
+      `Email: ${formState.email}`,
+      `Engagement: ${formState.subject}`,
+      '',
+      formState.message
+    ].join('\n');
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      formState.subject
+    )}&body=${encodeURIComponent(emailBody)}`;
     setFormStatus({
       type: 'success',
-      message: `Thanks ${formState.name}! Your message has been queued. Pawan will respond within 24 hours.`
-    });
-    setFormState({
-      name: '',
-      email: '',
-      subject: 'Senior React / Cross-Platform Engineer Role',
-      message: ''
+      message: `Your email draft is ready to send to ${CONTACT_EMAIL}.`
     });
   };
 
@@ -1358,12 +1364,12 @@ export default function App() {
                     <div className="truncate">
                       <div className="text-xs text-slate-400">Direct Email</div>
                       <div className="text-sm font-mono text-white truncate">
-                        pawan.tiwari9411@gmail.com
+                        {CONTACT_EMAIL}
                       </div>
                     </div>
                   </div>
                   <button
-                    onClick={() => handleCopy('pawan.tiwari9411@gmail.com', 'email')}
+                    onClick={() => handleCopy(CONTACT_EMAIL, 'email')}
                     className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5 shrink-0 transition"
                   >
                     {copiedField === 'email' ? (
